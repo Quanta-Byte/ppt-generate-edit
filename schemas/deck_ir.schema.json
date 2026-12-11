@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://academic-ppt-engine/schemas/deck_ir.schema.json",
+  "title": "Deck IR — claim/evidence/slot triple binding",
+  "description": "Intermediate representation that binds every slide to its narrative role, headline claim, layout slots, evidence anchors and figure policy.",
+  "type": "object",
+  "required": ["case_id", "deck"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "mode": {"enum": ["generate", "edit"]},
+    "template": {"type": "string"},
+    "deck": {
+      "type": "object",
+      "required": ["slides"],
+      "properties": {
+        "title": {"type": "string"},
+        "audience": {"type": "string"},
+        "language": {"type": "string"},
+        "slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index", "role", "headline"],
+            "properties": {
+              "index": {"type": "integer", "minimum": 1},
+              "role": {"type": "string"},
+              "headline": {"type": "string"},
+              "layout": {"type": "string"},
+              "layout_index": {"type": "integer", "minimum": 0},
+              "slots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "target": {"type": "object"},
+                    "type": {"type": "string"},
+                    "name": {"type": "string"},
+                    "idx": {"type": "integer"},
+                    "text": {"type": "string"},
+                    "points": {"type": "array", "items": {"type": "string"}},
+                    "fit": {
+                      "type": "object",
+                      "properties": {
+                        "base_pt": {"type": "number"},
+                        "min_pt": {"type": "number"}
+                      }
+                    }
+                  }
+                }
+              },
+              "figures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "asset": {"type": "string"},
+                    "strategy": {
+                      "enum": ["cite_original_crop", "redraw_from_verified_table", "missing_or_unextractable"]
+                    },
+                    "caption": {"type": "string"},
+                    "source": {"type": "string"},
+                    "position": {"type": "object"}
+                  }
+                }
+              },
+              "evidence": {"type": "array"},
+              "notes": {"type": "string"},
+              "uncertainty": {"type": "array"}
+            }
+          }
+        }
+      }
+    },
+    "edits": {
+      "type": "array",
+      "description": "Declarative patches used in edit mode; see SKILL.md Stage 4.",
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "enum": ["modify_slide", "add_slide", "delete_slide", "move_slide", "insert_picture"]
+          },
+          "slide_index": {"type": "integer"},
+          "reason": {"type": "string"},
+          "changes": {"type": "array"}
+        }
+      }
+    }
+  }
+}

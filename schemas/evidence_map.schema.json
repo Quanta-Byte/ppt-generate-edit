@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://academic-ppt-engine/schemas/evidence_map.schema.json",
+  "title": "Page-level evidence map",
+  "description": "Maps each slide to the paper locations (page/section/figure/table/quote) that support its claims.",
+  "type": "object",
+  "required": ["case_id", "slides"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "role": {"type": "string"},
+          "headline": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {"type": "string"},
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {"enum": ["page", "section", "figure", "table", "quote", "data"]},
+                    "ref": {"type": "string"},
+                    "quote": {"type": "string"},
+                    "verified": {"type": "boolean"}
+                  }
+                }
+              ]
+            }
+          },
+          "figures": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "total_slides": {"type": "integer"},
+        "slides_with_evidence": {"type": "integer"},
+        "coverage": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

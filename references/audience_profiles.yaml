@@ -1,0 +1,104 @@
+# Audience profiles for academic presentations.
+# These are planning heuristics, not hard limits: always obey the hard
+# constraints declared in /input/case.json (page count, time, language).
+#
+# Each profile gives:
+#   rhythm        - narrative arc / section weighting
+#   page_budget   - approximate slide allocation for a fixed total
+#   compression   - how to compress long-form content
+#   expansion     - when and how to expand for this audience
+#   terminology   - consistency rules for symbols/terms vs the paper
+
+profiles:
+
+  lab_meeting:                       # 组会汇报
+    id: lab_meeting
+    rhythm: "问题 -> 动机 -> 方法要点 -> 关键结果 -> 下一步"
+    page_budget:
+      problem_motivation: 0.15
+      method: 0.25
+      results: 0.40
+      limitations_next: 0.20
+    compression:
+      - "每页一个主张，最多 4 个要点，每点 <= 15 字（中文）"
+      - "方法压成 2-3 条主干步骤，细节留到备注或附录"
+      - "只保留与结论直接相关的图，其余归入备份页"
+    expansion:
+      - "在'下一步'与'待解决'上多留时间，组会重视可讨论的问题"
+    terminology: "沿用论文原始符号；首次出现时给出中文说明"
+
+  proposal_midterm:                  # 开题/中期
+    id: proposal_midterm
+    rhythm: "背景与问题 -> 研究现状(简) -> 方案/技术路线 -> 已完成进度 -> 计划与风险"
+    page_budget:
+      problem_motivation: 0.20
+      related_work: 0.10
+      method_plan: 0.35
+      progress: 0.20
+      plan_risk: 0.15
+    compression:
+      - "综述只列与本文缺口直接相关的 2-4 篇，不做全面文献回顾"
+      - "技术路线画成流程/框图，比逐条文字更省页"
+    expansion:
+      - "展开方案的可验证性与里程碑，评审最关心可行性"
+    terminology: "术语首次出现时注明中文与英文；符号与开题报告一致"
+
+  thesis_defense:                    # 学位答辩
+    id: thesis_defense
+    rhythm: "问题与贡献 -> 方法 -> 实验设计 -> 主要结果 -> 与已有工作对比 -> 局限与展望"
+    page_budget:
+      contribution: 0.10
+      method: 0.25
+      experiments: 0.15
+      results: 0.30
+      comparison: 0.10
+      limitations: 0.10
+    compression:
+      - "结果页用图表主导，文字只写结论性判断"
+      - "每个贡献点一句话，且能回溯到正文章节"
+    expansion:
+      - "展开与基线/已有工作的对比，答辩常见追问点"
+      - "主动说明局限与适用边界，弱化被质疑的风险"
+    terminology: "与学位论文正文的编号、符号完全一致"
+
+  grant_review:                      # 基金与项目评审
+    id: grant_review
+    rhythm: "科学问题 -> 创新点 -> 研究内容与技术路线 -> 可行性 -> 预期成果"
+    page_budget:
+      problem_significance: 0.20
+      innovation: 0.15
+      content_plan: 0.35
+      feasibility: 0.15
+      outcomes: 0.15
+    compression:
+      - "背景用 1-2 页讲清需求与瓶颈，不铺陈细节"
+      - "创新点逐条、可检验地陈述，避免空泛形容词"
+    expansion:
+      - "展开可行性证据（前期数据、团队、条件），评审据此判断"
+    terminology: "规范术语；避免生造缩写；首次出现给全称"
+
+  conference_talk:                   # 顶会口头报告
+    id: conference_talk
+    rhythm: "一句话贡献 -> 动机 -> 方法核心 -> 结果 -> 结论与局限"
+    page_budget:
+      contribution: 0.08
+      motivation: 0.12
+      method: 0.30
+      results: 0.40
+      conclusion: 0.10
+    compression:
+      - "每页一个核心信息点，正文以短语为主，不用完整句"
+      - "图要能在 10 秒内被看懂，标注足够大"
+    expansion:
+      - "结果图放大、对比清晰；方法只讲与直觉相关的核心"
+    terminology: "与论文一致；英文缩写首次出现拼全"
+
+defaults:
+  max_points_per_slide: 4
+  max_chars_per_point_cn: 15
+  max_chars_per_point_en: 80
+  preferred_figure_strategy:
+    schematic_flow: cite_original_crop
+    bitmap_curve_without_data: cite_original_crop
+    structured_table_available: redraw_from_verified_table
+    missing: missing_or_unextractable
